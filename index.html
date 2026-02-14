@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Güzeller güzelimeee 💘</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #2b1a2e 0%, #3d1e3a 40%, #5d2b4a 100%);
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* arkaplan hareketli kalp balonlar - mobil uyumlu */
+        .balloon-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .heart-balloon {
+            position: absolute;
+            width: min(60px, 12vw);
+            height: min(60px, 12vw);
+            background: linear-gradient(145deg, #ff6b8b, #ff4f7a);
+            transform: rotate(45deg);
+            border-radius: 50% 50% 0 50%;
+            box-shadow: 0 15px 25px rgba(255, 80, 140, 0.6), inset -5px -5px 10px rgba(0,0,0,0.2), inset 5px 5px 15px rgba(255,255,255,0.5);
+            opacity: 0.7;
+            animation: float-around 20s infinite alternate ease-in-out;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart-balloon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+            top: -50%;
+            left: 0;
+            box-shadow: inherit;
+        }
+
+        .heart-balloon::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+            left: 50%;
+            top: 0;
+            box-shadow: inherit;
+        }
+
+        .string {
+            position: absolute;
+            width: 2px;
+            height: min(70px, 10vw);
+            background: linear-gradient(45deg, #ffd966, #fff2b5);
+            bottom: -70%;
+            left: calc(50% - 1px);
+            transform: rotate(3deg);
+            z-index: 1;
+        }
+
+        .string::after {
+            content: '🎀';
+            position: absolute;
+            font-size: min(18px, 4vw);
+            bottom: -10px;
+            left: -8px;
+            transform: rotate(-5deg);
+            filter: drop-shadow(0 2px 2px #ff9ebc);
+        }
+
+        @keyframes float-around {
+            0% { transform: rotate(45deg) translate(0, 0) scale(1); filter: hue-rotate(0deg); }
+            25% { transform: rotate(50deg) translate(30px, -40px) scale(1.1); filter: hue-rotate(10deg); }
+            50% { transform: rotate(40deg) translate(-20px, -70px) scale(0.95); filter: hue-rotate(-5deg); }
+            75% { transform: rotate(55deg) translate(40px, -30px) scale(1.05); filter: hue-rotate(10deg); }
+            100% { transform: rotate(45deg) translate(-30px, -50px) scale(1); filter: hue-rotate(0deg); }
+        }
+
+        /* ana kart - mobil uyumlu */
+        .proposal-card {
+            position: relative;
+            z-index: 20;
+            max-width: 950px;
+            width: 100%;
+            background: rgba(255, 245, 250, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: min(80px, 10vw) min(40px, 5vw) min(80px, 10vw) min(40px, 5vw);
+            box-shadow: 0 30px 60px #2f1425, 0 0 0 4px #ffd9e8 inset, 0 0 30px #ffb3c6;
+            padding: clamp(25px, 5vw, 45px) clamp(15px, 4vw, 30px);
+            text-align: center;
+            border: 3px solid rgba(255,255,255,0.8);
+            transition: all 0.3s;
+        }
+
+        /* hitap cümlesi - mobil uyumlu font */
+        .hitap-cumlesi {
+            font-size: clamp(1.5rem, 5vw, 2.4rem);
+            color: #b81e4a;
+            background: linear-gradient(145deg, #fff0f8, #ffe2f0);
+            border-radius: min(100px, 10vw) min(40px, 5vw) min(100px, 10vw) min(40px, 5vw);
+            padding: clamp(20px, 4vw, 30px) clamp(15px, 3vw, 25px);
+            margin-bottom: clamp(15px, 3vw, 25px);
+            border: 5px solid #ffb8d0;
+            box-shadow: 0 clamp(8px, 2vw, 15px) 0 #cb5575, 0 20px 30px rgba(190, 50, 90, 0.3);
+            line-height: 1.5;
+            font-weight: 700;
+            font-family: 'Georgia', 'Comic Sans MS', cursive;
+            text-shadow: 2px 2px 0 #ffeaf5;
+            transform: rotate(-0.5deg);
+            word-break: break-word;
+        }
+
+        .hitap-cumlesi .kalp-sus {
+            display: inline-block;
+            width: clamp(25px, 6vw, 40px);
+            height: clamp(25px, 6vw, 40px);
+            background: #ff4d7a;
+            transform: rotate(45deg);
+            margin: 0 clamp(3px, 1vw, 8px);
+            position: relative;
+            vertical-align: middle;
+            box-shadow: 0 5px 10px #ff90b5;
+        }
+        .hitap-cumlesi .kalp-sus::before, .hitap-cumlesi .kalp-sus::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4d7a;
+            border-radius: 50%;
+            box-shadow: inherit;
+        }
+        .hitap-cumlesi .kalp-sus::before { top: -50%; left: 0; }
+        .hitap-cumlesi .kalp-sus::after { left: 50%; top: 0; }
+
+        .soru-alani {
+            font-size: clamp(1.6rem, 5vw, 2.4rem);
+            background: #ffd9ec;
+            border-radius: min(60px, 8vw);
+            padding: clamp(15px, 3vw, 25px);
+            margin: clamp(15px, 3vw, 25px) 0;
+            border: 3px solid white;
+            box-shadow: 0 clamp(5px, 1.5vw, 8px) 0 #e46b8d, 0 15px 25px #ffb0c9;
+            font-weight: bold;
+            color: #92254b;
+        }
+
+        /* buton bölümü - mobil uyumlu */
+        .button-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: clamp(15px, 4vw, 30px) 0;
+            position: relative;
+            min-height: clamp(220px, 50vw, 280px);
+            width: 100%;
+        }
+
+        .btn {
+            padding: clamp(12px, 3vw, 18px) clamp(20px, 5vw, 45px);
+            border: none;
+            font-size: clamp(1.5rem, 5vw, 2.3rem);
+            font-weight: bold;
+            border-radius: min(70px, 8vw);
+            box-shadow: 0 clamp(8px, 2vw, 12px) 0 #972b4b, 0 20px 30px rgba(150, 20, 60, 0.5);
+            cursor: pointer;
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+            letter-spacing: 1px;
+            border: 3px solid white;
+            color: white;
+            z-index: 30;
+            transition: none;
+            -webkit-appearance: none;
+            appearance: none;
+            touch-action: manipulation;
+        }
+
+        #evetBtn {
+            background: linear-gradient(145deg, #ff4f7a, #ff2d62);
+            transform: scale(1.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(5px, 2vw, 12px);
+            box-shadow: 0 clamp(8px, 2vw, 12px) 0 #a02b4b, 0 25px 35px #c94e74;
+            font-size: clamp(1.6rem, 5vw, 2.5rem);
+            padding: clamp(12px, 3vw, 20px) clamp(25px, 6vw, 55px);
+            position: relative;
+            margin: 0 auto;
+            pointer-events: auto;
+            flex-wrap: wrap;
+        }
+
+        /* Dünya Ticaret Merkezi kuleleri - mobil uyumlu */
+        .kuleler-wtc {
+            display: flex;
+            gap: clamp(4px, 1.5vw, 8px);
+            align-items: center;
+            margin: 0 3px;
+        }
+        
+        .wtc-kule {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .kule-govde {
+            width: clamp(18px, 5vw, 28px);
+            height: clamp(30px, 8vw, 45px);
+            background: linear-gradient(145deg, #a5b8d9, #7c8fb0);
+            border-radius: 4px 4px 2px 2px;
+            box-shadow: 0 clamp(3px, 1vw, 5px) 0 #4a5a7a, inset -2px -2px 5px rgba(0,0,0,0.3), inset 2px 2px 5px rgba(255,255,255,0.5);
+            position: relative;
+        }
+        
+        .kule-govde::before {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 6px;
+            background: #c0d0f0;
+            top: 6px;
+            left: 15%;
+            border-radius: 2px;
+            box-shadow: 0 10px 0 #b0c0e0, 0 20px 0 #a0b0d0;
+        }
+        
+        .kule-govde::after {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 4px;
+            background: #ffd966;
+            top: -2px;
+            left: 30%;
+            border-radius: 2px 2px 0 0;
+            box-shadow: 0 0 5px #ffb347;
+        }
+        
+        .kule-anten {
+            width: 3px;
+            height: clamp(8px, 2vw, 12px);
+            background: #aaa;
+            margin-top: -2px;
+            border-radius: 1px 1px 0 0;
+            box-shadow: 0 0 5px #ffd700;
+        }
+
+        #hayirBtn {
+            background: linear-gradient(145deg, #666, #3a3a3a);
+            box-shadow: 0 clamp(6px, 1.5vw, 10px) 0 #222, 0 15px 25px #2a2a2a;
+            cursor: pointer;
+            position: absolute;
+            min-width: clamp(100px, 25vw, 130px);
+            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 25px);
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            text-align: center;
+            border: 3px solid #aaa;
+            z-index: 40;
+            left: 0;
+            top: 0;
+            will-change: left, top;
+            pointer-events: auto;
+            touch-action: manipulation;
+        }
+
+        /* son mesaj alanı - mobil uyumlu */
+        .son-mesaj {
+            background: linear-gradient(145deg, #fff0f8, #ffe5f0);
+            border-radius: min(70px, 8vw);
+            padding: clamp(20px, 5vw, 40px) clamp(15px, 4vw, 30px);
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            font-weight: bold;
+            color: #9a204a;
+            margin: 20px 0;
+            border: clamp(4px, 1vw, 6px) solid #ffb8d0;
+            box-shadow: 0 clamp(8px, 2vw, 15px) 0 #c73e6a, 0 30px 40px #ffa5c0;
+            display: none;
+            animation: patlama 0.8s;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        @keyframes patlama {
+            0% { transform: scale(0.2) rotate(-5deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(1deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .she-said-yes {
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            font-weight: 800;
+            color: #d42058;
+            text-shadow: 2px 2px 0 #ffb8cf, 0 0 20px #ffacc0;
+            background: rgba(255,255,240,0.6);
+            border-radius: min(60px, 8vw);
+            padding: clamp(10px, 3vw, 20px);
+            margin-top: 10px;
+            line-height: 1.3;
+        }
+
+        .ikinci-mesaj {
+            font-size: clamp(1.3rem, 4.5vw, 2.2rem);
+            background: #ffeecc;
+            border-radius: min(50px, 7vw);
+            padding: clamp(15px, 4vw, 25px);
+            color: #b34b6b;
+            border: 4px dashed #ff99bb;
+            margin: 20px 0;
+        }
+
+        .ozlenen-mesaj {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            background: #ffe0f0;
+            border-radius: min(60px, 8vw);
+            padding: clamp(15px, 4vw, 25px);
+            color: #a52d5a;
+            border: 3px solid #ffb0d0;
+            box-shadow: 0 clamp(5px, 1.5vw, 8px) 0 #da6a8f;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .pırıltı {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at 20% 30%, rgba(255,200,220,0.2) 0%, transparent 30%);
+        }
+    </style>
+</head>
+<body>
+    <div class="pırıltı"></div>
+    
+    <!-- hareketli kalp balonlar - mobil için sayısı azaltıldı -->
+    <div class="balloon-container">
+        <div class="heart-balloon"><div class="string"></div></div>
+        <div class="heart-balloon"><div class="string"></div></div>
+        <div class="heart-balloon"><div class="string"></div></div>
+        <div class="heart-balloon"><div class="string"></div></div>
+        <div class="heart-balloon"><div class="string"></div></div>
+        <div class="heart-balloon"><div class="string"></div></div>
+    </div>
+
+    <!-- ana kart -->
+    <div class="proposal-card" id="proposalCard">
+        <!-- hitap cümlesi -->
+        <div class="hitap-cumlesi">
+            <span class="kalp-sus"></span> 
+            Güzeller güzeli, aşkından öldüğüm, biricik, bitanecik, mükemmel yüksek şurama...
+            <span class="kalp-sus"></span>
+        </div>
+
+        <!-- soru -->
+        <div class="soru-alani">
+            💘 <strong>Benim Sevgilim Olur Musun?</strong> 💘
+        </div>
+
+        <!-- SON MESAJ ALANI -->
+        <div id="sonMesaj" class="son-mesaj">
+            <div class="she-said-yes">👰 SHE SAID YEEEESSSSS!!!!! 💍</div>
+            
+            <div class="ikinci-mesaj">
+                BİLİYODUM AMA HALA GARİP Bİ HEYECAN VAR. Öhöm öhöm yani tabii evet dicen başka ne dicen yani. Hehe 😅
+            </div>
+            
+            <div class="ozlenen-mesaj">
+                ❤️ Seni çooook seviyoruummm. Bugün o güzel yüzünü görme şansına erişememiş olsam da haftaya bana bunu lütfeder misiiinnn¿ ❤️
+            </div>
+        </div>
+
+        <!-- butonlar bölümü -->
+        <div class="button-section" id="buttonSection">
+            <button class="btn" id="evetBtn">
+                <span class="evet-emoji">✈️</span> 
+                
+                <!-- Dünya Ticaret Merkezi kuleleri -->
+                <div class="kuleler-wtc">
+                    <div class="wtc-kule">
+                        <div class="kule-anten"></div>
+                        <div class="kule-govde"></div>
+                    </div>
+                    <div class="wtc-kule">
+                        <div class="kule-anten"></div>
+                        <div class="kule-govde"></div>
+                    </div>
+                </div>
+                
+                Evet 
+                <span class="evet-emoji">✈️</span>
+            </button>
+            <button class="btn" id="hayirBtn">Hayır 💔</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const evetBtn = document.getElementById('evetBtn');
+            const hayirBtn = document.getElementById('hayirBtn');
+            const sonMesajDiv = document.getElementById('sonMesaj');
+            const buttonSection = document.getElementById('buttonSection');
+            const proposalCard = document.getElementById('proposalCard');
+
+            // Mobil kontrol
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            // Hayır butonunu absolute yap
+            hayirBtn.style.position = 'absolute';
+            buttonSection.style.position = 'relative';
+            
+            // Evet butonunu ortala
+            evetBtn.style.position = 'relative';
+            evetBtn.style.margin = '0 auto';
+
+            // Minimum uzaklık (mobilde biraz daha az)
+            const MIN_UZAKLIK_PX = isMobile ? 100 : 120; 
+
+            function mesafeHesapla(x1, y1, x2, y2) {
+                return Math.sqrt(Math.pow(x1 - x2, 2) + Math.pow(y1 - y2, 2));
+            }
+
+            // Güvenli konum bul
+            function guvenliKonumBul() {
+                if (!buttonSection || !hayirBtn || !evetBtn) return null;
+                
+                const sectionRect = buttonSection.getBoundingClientRect();
+                const btnRect = hayirBtn.getBoundingClientRect();
+                const evetRect = evetBtn.getBoundingClientRect();
+
+                // Butonun tamamen görünür olduğundan emin ol
+                if (sectionRect.width === 0 || sectionRect.height === 0) return null;
+
+                const maxLeft = Math.max(0, sectionRect.width - btnRect.width - 15);
+                const maxTop = Math.max(0, sectionRect.height - btnRect.height - 15);
+                const minLeft = 5;
+                const minTop = 5;
+
+                // Evet butonunun koordinatları
+                const evetSol = evetRect.left - buttonSection.getBoundingClientRect().left;
+                const evetUst = evetRect.top - buttonSection.getBoundingClientRect().top;
+                const evetSag = evetSol + evetRect.width;
+                const evetAlt = evetUst + evetRect.height;
+
+                const evetMerkezX = (evetSol + evetSag) / 2;
+                const evetMerkezY = (evetUst + evetAlt) / 2;
+
+                let enIyiKonum = null;
+                let enIyiMesafe = 0;
+                
+                // 200 farklı konum dene (performans için biraz azaltıldı)
+                for (let i = 0; i < 200; i++) {
+                    const yeniLeft = minLeft + Math.random() * (maxLeft - minLeft);
+                    const yeniTop = minTop + Math.random() * (maxTop - minTop);
+
+                    const hayirMerkezX = yeniLeft + btnRect.width / 2;
+                    const hayirMerkezY = yeniTop + btnRect.height / 2;
+
+                    const uzaklik = mesafeHesapla(evetMerkezX, evetMerkezY, hayirMerkezX, hayirMerkezY);
+
+                    // Kesişme kontrolü
+                    const hayirSag = yeniLeft + btnRect.width;
+                    const hayirAlt = yeniTop + btnRect.height;
+                    
+                    const kesisme = !(yeniLeft > evetSag || hayirSag < evetSol || yeniTop > evetAlt || hayirAlt < evetUst);
+
+                    if (!kesisme && uzaklik > enIyiMesafe) {
+                        enIyiMesafe = uzaklik;
+                        enIyiKonum = { left: yeniLeft, top: yeniTop };
+                    }
+                }
+
+                if (enIyiKonum && enIyiMesafe >= MIN_UZAKLIK_PX) {
+                    return enIyiKonum;
+                }
+                
+                // En uzak köşeyi bul
+                const corners = [
+                    { left: minLeft, top: minTop },
+                    { left: maxLeft, top: minTop },
+                    { left: minLeft, top: maxTop },
+                    { left: maxLeft, top: maxTop }
+                ];
+                
+                let enUzak = corners[0];
+                let maxUzaklik = 0;
+                
+                corners.forEach(corner => {
+                    const cornerMerkezX = corner.left + btnRect.width / 2;
+                    const cornerMerkezY = corner.top + btnRect.height / 2;
+                    const uzaklik = mesafeHesapla(evetMerkezX, evetMerkezY, cornerMerkezX, cornerMerkezY);
+                    if (uzaklik > maxUzaklik) {
+                        maxUzaklik = uzaklik;
+                        enUzak = corner;
+                    }
+                });
+                
+                return enUzak;
+            }
+
+            function hayiriGuvenceyeAl() {
+                const yeniKonum = guvenliKonumBul();
+                if (yeniKonum) {
+                    hayirBtn.style.left = yeniKonum.left + 'px';
+                    hayirBtn.style.top = yeniKonum.top + 'px';
+                }
+            }
+
+            // Tüm tıklanma olayları için kaçış
+            const kacisOlaylari = ['mousedown', 'click', 'touchstart', 'touchend'];
+            
+            kacisOlaylari.forEach(olay => {
+                hayirBtn.addEventListener(olay, function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    hayiriGuvenceyeAl();
+                }, { passive: false });
+            });
+
+            // Mobil için ayrıca touchmove
+            hayirBtn.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                hayiriGuvenceyeAl();
+            }, { passive: false });
+
+            // Evet butonuna tıklanınca
+            evetBtn.addEventListener('click', function() {
+                buttonSection.style.display = 'none';
+                sonMesajDiv.style.display = 'block';
+            });
+
+            // Sayfa yüklendiğinde
+            window.addEventListener('load', function() {
+                setTimeout(() => {
+                    hayiriGuvenceyeAl();
+                }, 200);
+            });
+
+            // Pencere yeniden boyutlandığında
+            window.addEventListener('resize', function() {
+                setTimeout(hayiriGuvenceyeAl, 100);
+            });
+
+            // Scroll olayını engelle (mobilde sayfa kaymasın)
+            document.body.addEventListener('touchmove', function(e) {
+                if (e.target === hayirBtn || hayirBtn.contains(e.target)) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            // Periyodik kontrol (mobilde daha seyrek)
+            setInterval(() => {
+                if (buttonSection.style.display !== 'none' && hayirBtn.offsetParent !== null) {
+                    const btnRect = hayirBtn.getBoundingClientRect();
+                    const evetRect = evetBtn.getBoundingClientRect();
+                    
+                    const mesafe = mesafeHesapla(
+                        btnRect.left + btnRect.width/2, 
+                        btnRect.top + btnRect.height/2,
+                        evetRect.left + evetRect.width/2, 
+                        evetRect.top + evetRect.height/2
+                    );
+                    
+                    if (mesafe < MIN_UZAKLIK_PX - 20) {
+                        hayiriGuvenceyeAl();
+                    }
+                }
+            }, isMobile ? 800 : 500);
+        })();
+    </script>
+</body>
+</html>
